@@ -47,19 +47,14 @@ AI Engineer building production agentic systems and developer tooling that bridg
 
 \textbf{Lead AI Engineer (Contract)} \hfill NextEra Analytics \hfill Nov 2026\textendash{}Present
 \begin{itemize}
-  \item Built backend and data pipeline components for an enterprise platform that turns regulatory filings into a searchable, citation-backed record across state and federal proceedings, used to support merger proceedings before state utility commissions.
-  \item Designed and built the registry loader that ingests intervenor testimony positions into a PostgreSQL registry of parties, proceedings, issues, and expert witnesses, linking every stored position back to its source document and page.
-  \item Made registry writes race-safe and idempotent: find-or-create for proceedings and issues holds under concurrent loads, and database-level uniqueness constraints block duplicate parties and assertions, so pipelines re-run cleanly.
-  \item Fixed data-correctness bugs in party role attribution and duplicate quote handling, including keeping commission staff from being classified as intervenors, and added regression tests covering re-runs and edge cases.
-  \item Built a pluggable acquisition source interface for the ingestion system, shipping a first implementation that imports dockets from a state utility commission; consolidated the stance matrix pipeline onto the shared verbatim-quote verification module and brought the package under full mypy type checking.
-  \item Evaluated a commercial regulatory data vendor's API against live behavior (auth, pagination, document download, content format) and wrote the build-vs-buy proposal, correcting the vendor's documentation where it diverged from the API.
+  \item Built backend and data pipeline components for an enterprise platform that turns regulatory filings into a searchable, citation-backed record, covering its PostgreSQL registry loader, race-safe writes under concurrent loads, fixes to party role attribution and duplicate quote handling, and a pluggable acquisition source interface that imports dockets from a state utility commission.
 \end{itemize}
 
 \textbf{Software Engineer IV (Contract)} \hfill Spectrum \hfill Mar 2026\textendash{}Oct 2026
 \begin{itemize}
   \item Built SpectrumGPT\textemdash{}internal AI platform for business process automation using LLMs and agentic workflows, serving 75k+ daily users with real-time data integration.
   \item Built AI-powered development environment with specialized coding agents for automated code review, cross-browser testing with visual comparison, and real-time production monitoring.
-  \item Improved platform reliability across the stack: eliminated intermittent server crashes through database driver upgrades, reduced API response times by \textasciitilde25\% with intelligent caching and early request validation, eliminated silent service failures with automatic connection recovery and health monitoring.
+  \item Improved platform reliability across the stack: eliminated intermittent server crashes through database driver upgrades, reduced API response times by roughly 25\% with intelligent caching and early request validation, eliminated silent service failures with automatic connection recovery and health monitoring.
   \item Modernized full-stack app, upgrading 8 major framework dependencies (Node.js, TypeScript, React, Vite, \mbox{Storybook}, MSW, Vitest, Sass), fixing 56 type safety errors while maintaining 321 passing tests.
 \end{itemize}
 
@@ -76,7 +71,7 @@ AI Engineer building production agentic systems and developer tooling that bridg
   \item Architected OpenTelemetry observability layer providing distributed tracing and metrics across the full stack, enabling resolution of performance bottlenecks and deadlock issues.
   \item Designed and deployed Python (FastAPI) and Node.js APIs on GCP Cloud Run, Cloud SQL, Pub/Sub, and Cloud Armor.
   \item Built VS Code Dev Containers-based development environment, reducing engineer onboarding time and ensuring consistent tooling across the team.
-  \item Optimized FastAPI container startup in Cloud Run by \textasciitilde{}50\% through dependency and configuration improvements.
+  \item Optimized FastAPI container startup in Cloud Run by roughly 50\% through dependency and configuration improvements.
   \item Resolved systemic HTTPX client exhaustion bug causing source port depletion in production.
   \item Led a team of 2 engineers to deliver key business objectives.
 \end{itemize}
@@ -107,12 +102,11 @@ AI Engineer building production agentic systems and developer tooling that bridg
 % ---- Open Source & Side Projects ----
 \section*{Open Source \& Side Projects}
 \begin{itemize}
-  \item \href{https://github.com/nabheet/vscode-mcp-server}{\textbf{vscode-mcp-server}} \textendash{} VS Code extension exposing 42 IDE capabilities (debugger control, LSP features, terminal execution, file operations) as MCP tools for AI agents. (TypeScript, VS Code API)
+  \item \href{https://github.com/nabheet/vscode-mcp-server}{\textbf{vscode-mcp-server}} \textendash{} VS Code extension exposing 40+ IDE capabilities (debugger control, LSP features, terminal execution, file operations) as MCP tools for AI agents. (TypeScript, VS Code API)
+  \item \href{https://github.com/nabheet/google-services-mcp}{\textbf{google-services-mcp}} \textendash{} Google Workspace MCP server exposing 100+ tools across Gmail, Calendar, Drive, Docs, Sheets, and Meet, with multi-account OAuth. (TypeScript, MCP)
   \item \href{https://github.com/nabheet/pcbway-mcp-server}{\textbf{pcbway-mcp-server}} \textendash{} MCP server covering all 16 PCBWay Partner API endpoints for PCB manufacturing quotes, SMT assembly pricing, and full order lifecycle management. (TypeScript, MCP)
-  \item \href{https://github.com/nabheet/wiki-on-this-day}{\textbf{Wiki On This Day}} \textendash{} Agentic LangChain pipeline that fetches Wikipedia events, summarizes them via LLM, and generates documentary videos using OpenAI Sora. (Python, LangChain, OpenAI API)
 \end{itemize}
 
-% ---- Education ----
 \section*{Education}
 \textbf{University of California, Berkeley} \hfill B.S. Electrical Engineering \& Computer Science, Dean\textquoteright{}s List (8 semesters) \\
 \textbf{Certifications:} \href{https://www.udemy.com/certificate/UC-139cb69e-ff24-4de2-8889-df32f999fa21/}{AI Engineer Bootcamp}, \href{https://www.udemy.com/certificate/UC-835d16d0-903f-4afd-8f66-6d6da2ff75c3/}{AI Agent Engineer Course}, \href{https://www.coursera.org/account/accomplishments/verify/AP4AX6F6X5HR}{Machine Learning (Coursera)}
