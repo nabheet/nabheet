@@ -1,6 +1,6 @@
 \documentclass[11pt,letterpaper]{article}
 \pagestyle{empty}
-\usepackage[top=1.0cm, bottom=0.5cm, left=1.0cm, right=1.0cm]{geometry}
+\usepackage[top=0.8cm, bottom=0.4cm, left=1.0cm, right=1.0cm]{geometry}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{parskip}
@@ -14,6 +14,7 @@
 
 % ---- Section styling ----
 \titleformat{\section}{\Large\bfseries\color{accent}}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{5pt}{2pt}
 
 % ---- List spacing ----
 \setlist[itemize]{leftmargin=1.2em, itemsep=1pt, topsep=1pt, parsep=0pt, partopsep=0pt}
@@ -30,34 +31,42 @@ Denver Metro Area \;|\;
 
 % ---- Summary ----
 \section*{Summary}
-AI Engineer building production agentic systems and developer tooling that bridge AI with real-world environments. Creator of open-source MCP servers connecting AI agents to IDEs, manufacturing APIs, and automation pipelines. Combines systems engineering experience with modern AI/ML to deliver cloud-native intelligent systems at scale.
+AI Engineer building production agentic systems and developer tooling that bridge AI with real-world environments. Creator of open-source MCP servers connecting AI agents to IDEs, manufacturing APIs, and automation pipelines. Combines systems engineering depth with modern AI/ML to deliver cloud-native systems at scale.
 
 % ---- Skills ----
 \section*{Skills}
-\textbf{AI/ML:} LangChain, OpenAI API, Prompt Engineering, RAG, Agent Frameworks, MCP, Google ADK \\
-\textbf{Languages:} Python, TypeScript, JavaScript, Ruby \\
+\textbf{AI/ML:} LangChain, OpenAI API, Prompt Engineering, RAG, Agent Frameworks, MCP, Google ADK, \mbox{scikit-learn} \\
+\textbf{Languages:} Python, TypeScript, JavaScript, Ruby, C\#, Go \\
 \textbf{Frameworks:} Node.js, FastAPI, React \\
-\textbf{Cloud Platforms:} GCP (Cloud Run, Pub/Sub, Cloud SQL, Cloud Armor), AWS (EKS, EC2, Lambda, RDS, WAF), Pulumi \\
-\textbf{Infrastructure:} Kubernetes, Docker, Ansible, CI/CD, OpenTelemetry, Grafana, ELK Stack \\
-\textbf{Databases:} PostgreSQL (pgvector), MySQL, Redis \\
+\textbf{Cloud Platforms:} GCP (Cloud Run, Pub/Sub, Cloud SQL, Cloud Armor), AWS (EKS, EC2, Lambda, RDS, WAF) \\
+\textbf{Infrastructure:} Kubernetes, Docker, Ansible, Pulumi, CI/CD, OpenTelemetry, Grafana, ELK Stack \\
+\textbf{Databases:} PostgreSQL (pgvector), SQLAlchemy, MySQL, Redis, MongoDB \\
 
 % ---- Experience ----
 \section*{Experience}
 
-\textbf{Software Engineer IV (Contract)} \hfill Spectrum \hfill Mar 2026\textendash{}Present
+\textbf{Lead AI Engineer (Contract)} \hfill NextEra Analytics \hfill Nov 2026\textendash{}Present
+\begin{itemize}
+  \item Built backend and data pipeline components for an enterprise platform that turns regulatory filings into a searchable, citation-backed record across state and federal proceedings, supporting NextEra's merger cases before multiple utility commissions.
+  \item Designed and built the registry loader that ingests intervenor testimony positions into a PostgreSQL registry of parties, proceedings, issues, and expert witnesses, linking every stored position back to its source document and page.
+  \item Made registry writes race-safe and idempotent: find-or-create for proceedings and issues holds under concurrent loads, and database-level uniqueness constraints block duplicate parties and assertions, so pipelines re-run cleanly.
+  \item Fixed data-correctness bugs in party role attribution and duplicate quote handling, including keeping commission staff from being classified as intervenors, and added regression tests covering re-runs and edge cases.
+  \item Built a pluggable acquisition source interface for the ingestion system, shipping a first implementation that lists dockets from the North Carolina Utilities Commission; consolidated the stance matrix pipeline onto the shared verbatim-quote verification module and brought the package under full mypy type checking.
+  \item Evaluated a commercial regulatory data vendor's API against live behavior (auth, pagination, document download, content format) and wrote the build-vs-buy integration proposal, correcting the vendor's documentation where it diverged from the API.
+\end{itemize}
+
+\textbf{Software Engineer IV (Contract)} \hfill Spectrum \hfill Mar 2026\textendash{}Oct 2026
 \begin{itemize}
   \item Built SpectrumGPT\textemdash{}internal AI platform for business process automation using LLMs and agentic workflows, serving 75k+ daily users with real-time data integration.
   \item Built AI-powered development environment with specialized coding agents for automated code review, cross-browser testing with visual comparison, and real-time production monitoring.
   \item Improved platform reliability across the stack: eliminated intermittent server crashes through database driver upgrades, reduced API response times by \textasciitilde25\% with intelligent caching and early request validation, eliminated silent service failures with automatic connection recovery and health monitoring.
-  \item Modernized full-stack application upgrading 8 major framework dependencies (Node.js, TypeScript, React, Vite, Storybook, MSW, Vitest, Sass), fixing 56 type safety errors while maintaining 321 passing tests.
-  \item Delivered 14+ feature tickets across Node.js, Python, and React covering feature development, reliability engineering, performance optimization, and security hardening.
+  \item Modernized full-stack app, upgrading 8 major framework dependencies (Node.js, TypeScript, React, Vite, \mbox{Storybook}, MSW, Vitest, Sass), fixing 56 type safety errors while maintaining 321 passing tests.
 \end{itemize}
 
 \textbf{Sr Software Engineer (Contract)} \hfill CoBank \hfill Dec 2025\textendash{}Mar 2026
 \begin{itemize}
   \item Founding member of new development team responsible for setup and definition of project architecture and development workflows.
-  \item Implemented lending product workflows migrating on-prem systems to AWS.
-  \item Utilized GitHub Actions for CI/CD and Terraform for infrastructure as code.
+  \item Implemented lending product workflows migrating on-prem systems to AWS, with GitHub Actions CI/CD and Terraform.
   \item Improved onboarding process for new engineers by creating documentation and walkthroughs for development and deployment processes.
 \end{itemize}
 
@@ -67,8 +76,7 @@ AI Engineer building production agentic systems and developer tooling that bridg
   \item Architected OpenTelemetry observability layer providing distributed tracing and metrics across the full stack, enabling resolution of performance bottlenecks and deadlock issues.
   \item Designed and deployed Python (FastAPI) and Node.js APIs on GCP Cloud Run, Cloud SQL, Pub/Sub, and Cloud Armor.
   \item Built VS Code Dev Containers-based development environment, reducing engineer onboarding time and ensuring consistent tooling across the team.
-  \item Optimized FastAPI container startup in Cloud Run by ~50\% through dependency and configuration improvements.
-  \item Implemented PDF generation service using Node.js, Puppeteer, and Chromium on GCP Cloud Run.
+  \item Optimized FastAPI container startup in Cloud Run by \textasciitilde{}50\% through dependency and configuration improvements.
   \item Resolved systemic HTTPX client exhaustion bug causing source port depletion in production.
   \item Led a team of 2 engineers to deliver key business objectives.
 \end{itemize}
@@ -76,10 +84,11 @@ AI Engineer building production agentic systems and developer tooling that bridg
 \textbf{Software Engineer V/IV} \hfill GoDaddy \hfill 2015\textendash{}2023
 \begin{itemize}
   \item Architected CloudLinux 8 shared hosting platform, migrating 1.5M+ customer accounts from legacy infrastructure.
-  \item Reduced customer website page load times by 50\% through Apache, MySQL, and kernel-level optimization.
+  \item Reduced customer website page load times by 50\% through Apache, MySQL, and kernel-level optimization, replacing Apache MPM Worker with MPM Event for 2x throughput.
   \item Built ML-based server performance models using PCA (dimensionality reduction) and linear regression to analyze response time vs. server load relationships.
   \item Developed Jupyter notebook analyzing TCP connect times across global datacenters, disproving distance-based latency assumptions.
   \item Discovered and reported upstream Apache HTTP/2 memory growth bug (\href{https://github.com/icing/mod_h2/issues/212\#issuecomment-954906013}{mod\_h2 issue \#212}) and htaccess-induced memory exhaustion issue.
+  \item Built YubiKey 2FA with Okta for shared hosting SSH key distribution, scripting the download of client keys to replace static credential handling.
   \item Architected Ansible AWX on AWS EKS, reducing shared hosting environment patching cycles from 30+ days to under 7 days.
   \item Designed WAF/CDN 2.0 product architecture on AWS and deployed on-prem Kubernetes on OpenStack for provisioning systems.
   \item Presented on log aggregation and analysis at GoDaddy TechFest; mentored junior engineers across teams.
@@ -90,7 +99,8 @@ AI Engineer building production agentic systems and developer tooling that bridg
 \textbf{Sr. Software Engineer / Architect} \hfill FSW, GoDaddy, Visa, Qwest \hfill 2003\textendash{}2014
 \begin{itemize}
   \item Architected enterprise ELK stack processing 30GB/day for real-time log aggregation, visualization, and application performance monitoring across distributed systems.
-  \item Built high-availability payment processing systems at Visa (provisional patent filed), large-scale telecom billing at Qwest, and e-commerce platforms at GoDaddy.
+  \item Architected 3-tier .NET web applications delivering Visa Debit Check Card products to client financial institutions, and built high-availability payment processing systems (provisional patent filed).
+  \item Built large-scale telecom billing at Qwest and e-commerce platforms at GoDaddy.
   \item Provided technical leadership and coaching on engineering best practices across organizations.
 \end{itemize}
 
@@ -104,7 +114,7 @@ AI Engineer building production agentic systems and developer tooling that bridg
 
 % ---- Education ----
 \section*{Education}
-\textbf{University of California, Berkeley} \hfill B.S. Electrical Engineering \& Computer Science \\
+\textbf{University of California, Berkeley} \hfill B.S. Electrical Engineering \& Computer Science, Dean\textquoteright{}s List (8 semesters) \\
 \textbf{Certifications:} \href{https://www.udemy.com/certificate/UC-139cb69e-ff24-4de2-8889-df32f999fa21/}{AI Engineer Bootcamp}, \href{https://www.udemy.com/certificate/UC-835d16d0-903f-4afd-8f66-6d6da2ff75c3/}{AI Agent Engineer Course}, \href{https://www.coursera.org/account/accomplishments/verify/AP4AX6F6X5HR}{Machine Learning (Coursera)}
 
 % ---- Accomplishments ----
@@ -112,7 +122,7 @@ AI Engineer building production agentic systems and developer tooling that bridg
 \begin{itemize}
   \item Selected for Tiger team to improve shared hosting platform performance at GoDaddy.
   \item Provisional patent filed by Visa for payment processing innovation.
-  \item Dean\textquoteright{}s List: 8 semesters, UC Berkeley.
+  \item Selected for Qwest's competitive IT leadership and technical development program.
   \item Fifth engineer to join startup at Functional Finance.
 \end{itemize}
 
