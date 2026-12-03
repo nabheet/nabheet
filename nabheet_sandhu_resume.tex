@@ -49,10 +49,8 @@ AI Engineer building production agentic systems and developer tooling that bridg
 \begin{itemize}
   \item Built backend and data pipeline components for an enterprise platform that turns regulatory filings into a searchable, citation-backed record across state and federal proceedings, used to support merger proceedings before state utility commissions.
   \item Designed and built the registry loader that ingests intervenor testimony positions into a PostgreSQL registry of parties, proceedings, issues, and expert witnesses, linking every stored position back to its source document and page.
-  \item Made registry writes race-safe and idempotent: find-or-create for proceedings and issues holds under concurrent loads, and database-level uniqueness constraints block duplicate parties and assertions, so pipelines re-run cleanly.
-  \item Fixed data-correctness bugs in party role attribution and duplicate quote handling, including keeping commission staff from being classified as intervenors, and added regression tests covering re-runs and edge cases.
+  \item Made registry writes race-safe and idempotent, with find-or-create that holds under concurrent loads and database constraints that block duplicate parties and assertions, and fixed party role attribution and duplicate quote handling with regression tests for re-runs.
   \item Built a pluggable acquisition source interface for the ingestion system, shipping a first implementation that imports dockets from a state utility commission; consolidated the stance matrix pipeline onto the shared verbatim-quote verification module and brought the package under full mypy type checking.
-  \item Evaluated a commercial regulatory data vendor's API against live behavior (auth, pagination, document download, content format) and wrote the build-vs-buy proposal, correcting the vendor's documentation where it diverged from the API.
 \end{itemize}
 
 \textbf{Software Engineer IV (Contract)} \hfill Spectrum \hfill Mar 2026\textendash{}Oct 2026
