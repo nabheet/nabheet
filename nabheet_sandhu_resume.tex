@@ -1,28 +1,48 @@
 \documentclass[11pt,letterpaper]{article}
 \pagestyle{empty}
-\usepackage[top=0.8cm, bottom=0.4cm, left=1.0cm, right=1.0cm]{geometry}
+\usepackage[top=0.5in, bottom=0.45in, left=0.6in, right=0.6in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[default,semibold,lining,tabular]{sourcesanspro}
+\usepackage[protrusion=true,expansion=true]{microtype}
 \usepackage{enumitem}
-\usepackage{titlesec}
-\usepackage{parskip}
+\usepackage{needspace}
 \usepackage{xcolor}
 \usepackage{hyperref}
-\usepackage[T1]{fontenc}
-\renewcommand\familydefault{\sfdefault}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
 
 % ---- Colors ----
-\definecolor{accent}{HTML}{0A66C2}
+\definecolor{accent}{HTML}{1F3A5F}
 
-% ---- Section styling ----
-\titleformat{\section}{\Large\bfseries\color{accent}}{}{0em}{}[\titlerule]
-\titlespacing*{\section}{0pt}{5pt}{2pt}
+% ---- Links: no boxes, accent text ----
+\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent,
+  pdftitle={Nabheet Singh Sandhu Resume}, pdfauthor={Nabheet Singh Sandhu}} % pii-allow
+
+% ---- Section styling: letterspaced label, hairline to the right margin ----
+\newcommand{\cvsection}[1]{%
+  \par\Needspace{4\baselineskip}\vspace{9pt}%
+  {\fontsize{10}{12}\selectfont\bfseries\color{accent}%
+    \MakeUppercase{#1}\enspace
+    \leaders\hrule height 0.35pt\hfill\kern0pt\par}%
+  \vspace{4pt}\nopagebreak[3]}
 
 % ---- List spacing ----
-\setlist[itemize]{leftmargin=1.2em, itemsep=1pt, topsep=1pt, parsep=0pt, partopsep=0pt}
+\setlist[itemize]{leftmargin=1.1em, labelsep=0.45em, itemsep=1.5pt,
+  topsep=2pt, parsep=0pt, partopsep=0pt, label={\color{accent}\textbullet}}
+
+% ---- Role line: one right rail, exact right edge, no drift ----
+\newcommand{\role}[3]{%
+  \Needspace{6\baselineskip}%
+  \par\noindent\makebox[\linewidth][s]{%
+    \textbf{#1}\enspace\textcolor{black!45}{\textbar}\enspace#2\hfill#3}\par}
 
 \begin{document}
 
 % ---- Header ----
-{\Huge \bfseries Nabheet Singh Sandhu} \\[4pt]
+{\fontsize{24}{28}\selectfont\bfseries Nabheet Singh Sandhu} \\[4pt] % pii-allow
 \href{mailto:nabheet@berkeley.edu}{nabheet@berkeley.edu} \; | \;
 (510) 364\textendash{}1386 \; |\;
 Denver Metro Area \;|\;
@@ -30,11 +50,11 @@ Denver Metro Area \;|\;
 \href{https://github.com/nabheet}{github.com/nabheet}
 
 % ---- Summary ----
-\section*{Summary}
+\cvsection{Summary}
 AI Engineer building production agentic systems and developer tooling that bridge AI with real-world environments. Creator of open-source MCP servers connecting AI agents to IDEs, manufacturing APIs, and automation pipelines. Combines systems engineering depth with modern AI/ML to deliver cloud-native systems at scale.
 
 % ---- Skills ----
-\section*{Skills}
+\cvsection{Skills}
 \textbf{AI/ML:} LangChain, OpenAI API, Prompt Engineering, RAG, Agent Frameworks, MCP, Google ADK, \mbox{scikit-learn} \\
 \textbf{Languages:} Python, TypeScript, JavaScript, Ruby, C\#, Go \\
 \textbf{Frameworks:} Node.js, FastAPI, React \\
@@ -43,14 +63,14 @@ AI Engineer building production agentic systems and developer tooling that bridg
 \textbf{Databases:} PostgreSQL (pgvector), SQLAlchemy, MySQL, Redis, MongoDB \\
 
 % ---- Experience ----
-\section*{Experience}
+\cvsection{Experience}
 
-\textbf{Lead AI Engineer (Contract)} \hfill NextEra Analytics \hfill Nov 2026\textendash{}Present
+\role{Lead AI Engineer (Contract)}{NextEra Analytics}{Nov 2026\textendash{}Present}
 \begin{itemize}
-  \item Built backend and data pipeline components for an enterprise document platform: Python and PostgreSQL ingestion with concurrent-safe, idempotent writes, deduplication, and pluggable source connectors.
+  \item Built backend and data pipeline components for an AI document platform: Python and PostgreSQL ingestion with concurrent-safe, idempotent writes, deduplication, verbatim-quote verification linking extracted statements to source text, and pluggable source connectors.
 \end{itemize}
 
-\textbf{Software Engineer IV (Contract)} \hfill Spectrum \hfill Mar 2026\textendash{}Oct 2026
+\role{Software Engineer IV (Contract)}{Spectrum}{Mar 2026\textendash{}Oct 2026}
 \begin{itemize}
   \item Built SpectrumGPT\textemdash{}internal AI platform for business process automation using LLMs and agentic workflows, serving 75k+ daily users with real-time data integration.
   \item Built AI-powered development environment with specialized coding agents for automated code review, cross-browser testing with visual comparison, and real-time production monitoring.
@@ -58,14 +78,14 @@ AI Engineer building production agentic systems and developer tooling that bridg
   \item Modernized full-stack app, upgrading 8 major framework dependencies (Node.js, TypeScript, React, Vite, \mbox{Storybook}, MSW, Vitest, Sass), fixing 56 type safety errors while maintaining 321 passing tests.
 \end{itemize}
 
-\textbf{Sr Software Engineer (Contract)} \hfill CoBank \hfill Dec 2025\textendash{}Mar 2026
+\role{Sr Software Engineer (Contract)}{CoBank}{Dec 2025\textendash{}Mar 2026}
 \begin{itemize}
   \item Founding member of new development team responsible for setup and definition of project architecture and development workflows.
   \item Implemented lending product workflows migrating on-prem systems to AWS, with GitHub Actions CI/CD and Terraform.
   \item Improved onboarding process for new engineers by creating documentation and walkthroughs for development and deployment processes.
 \end{itemize}
 
-\textbf{Sr Software Engineer} \hfill Functional Finance \hfill Sep 2023\textendash{}Oct 2025
+\role{Sr Software Engineer}{Functional Finance}{Sep 2023\textendash{}Oct 2025}
 \begin{itemize}
   \item Reduced release cycle testing time by implementing automated QA test generation with AI agents.
   \item Architected OpenTelemetry observability layer providing distributed tracing and metrics across the full stack, enabling resolution of performance bottlenecks and deadlock issues.
@@ -76,7 +96,7 @@ AI Engineer building production agentic systems and developer tooling that bridg
   \item Led a team of 2 engineers to deliver key business objectives.
 \end{itemize}
 
-\textbf{Software Engineer V/IV} \hfill GoDaddy \hfill 2015\textendash{}2023
+\role{Software Engineer V/IV}{GoDaddy}{2015\textendash{}2023}
 \begin{itemize}
   \item Architected CloudLinux 8 shared hosting platform, migrating 1.5M+ customer accounts from legacy infrastructure.
   \item Reduced customer website page load times by 50\% through Apache, MySQL, and kernel-level optimization, replacing Apache MPM Worker with MPM Event for 2x throughput.
@@ -90,8 +110,8 @@ AI Engineer building production agentic systems and developer tooling that bridg
 \end{itemize}
 
 % ---- Earlier Career ----
-\section*{Earlier Career}
-\textbf{Sr. Software Engineer / Architect} \hfill FSW, GoDaddy, Visa, Qwest \hfill 2003\textendash{}2014
+\cvsection{Earlier Career}
+\role{Sr. Software Engineer / Architect}{FSW, GoDaddy, Visa, Qwest}{2003\textendash{}2014}
 \begin{itemize}
   \item Architected enterprise ELK stack processing 30GB/day for real-time log aggregation, visualization, and application performance monitoring across distributed systems.
   \item Architected 3-tier .NET web applications delivering Visa Debit Check Card products to client financial institutions, and built high-availability payment processing systems (provisional patent filed).
@@ -100,19 +120,19 @@ AI Engineer building production agentic systems and developer tooling that bridg
 \end{itemize}
 
 % ---- Open Source & Side Projects ----
-\section*{Open Source \& Side Projects}
+\cvsection{Open Source \& Side Projects}
 \begin{itemize}
   \item \href{https://github.com/nabheet/vscode-mcp-server}{\textbf{vscode-mcp-server}} \textendash{} VS Code extension exposing 40+ IDE capabilities (debugger control, LSP features, terminal execution, file operations) as MCP tools for AI agents. (TypeScript, VS Code API)
   \item \href{https://github.com/nabheet/google-services-mcp}{\textbf{google-services-mcp}} \textendash{} Google Workspace MCP server exposing 100+ tools across Gmail, Calendar, Drive, Docs, Sheets, and Meet, with multi-account OAuth. (TypeScript, MCP)
   \item \href{https://github.com/nabheet/pcbway-mcp-server}{\textbf{pcbway-mcp-server}} \textendash{} MCP server covering all 16 PCBWay Partner API endpoints for PCB manufacturing quotes, SMT assembly pricing, and full order lifecycle management. (TypeScript, MCP)
 \end{itemize}
 
-\section*{Education}
+\cvsection{Education}
 \textbf{University of California, Berkeley} \hfill B.S. Electrical Engineering \& Computer Science, Dean\textquoteright{}s List (8 semesters) \\
 \textbf{Certifications:} \href{https://www.udemy.com/certificate/UC-139cb69e-ff24-4de2-8889-df32f999fa21/}{AI Engineer Bootcamp}, \href{https://www.udemy.com/certificate/UC-835d16d0-903f-4afd-8f66-6d6da2ff75c3/}{AI Agent Engineer Course}, \href{https://www.coursera.org/account/accomplishments/verify/AP4AX6F6X5HR}{Machine Learning (Coursera)}
 
 % ---- Accomplishments ----
-\section*{Accomplishments}
+\cvsection{Accomplishments}
 \begin{itemize}
   \item Selected for Tiger team to improve shared hosting platform performance at GoDaddy.
   \item Provisional patent filed by Visa for payment processing innovation.
