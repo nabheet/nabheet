@@ -22,6 +22,8 @@ is involved.
 ## Editing rules
 
 - Two pages, always. A new bullet means shortening or removing another.
+- Bullets lead with the result: the outcome first, then the mechanism. When the
+  source has a number, put it up front. Keep every fact when tightening.
 - Fix length in the wording first, then list or section spacing, then page
   margins. Do not shrink the font.
 - Commit the rebuilt PDF with the source, in the same commit.
