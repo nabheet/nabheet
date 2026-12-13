@@ -29,6 +29,8 @@ is involved.
 - Dates are month precision, `Mar 2026`, and the current role ends in `Present`.
 - The file is public. Nothing goes in it that the owner has not chosen to
   publish; client work is described in general terms.
+- No pull requests. One owner, no CI, no branch protection: commit and push to
+  `main` directly, with the rebuilt PDF in the same commit.
 
 ## Licence
 
