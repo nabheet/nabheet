@@ -30,6 +30,9 @@ is involved.
 - The release download link serves an asset uploaded to the release, not the
   file in git. After the PDF changes, upload it as the release asset too, or
   the published link keeps serving the old one.
+- One release, tagged `resume`, refreshed in place. Do not create versioned
+  tags or releases: nothing consumes an old résumé, and a version only forces a
+  choice between mutating it and inventing the next number.
 - The pre-commit identifier gate scans staged lines. Lines that carry the
   owner's published contact details end in `pii-allow` for that reason; keep
   the marker when editing them, and do not add personal data anywhere else.
