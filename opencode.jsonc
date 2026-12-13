@@ -8,26 +8,20 @@
 // PROJECT INSTRUCTIONS — My Resume (LaTeX)
 // ═══════════════════════════════════════════════════════════════
 //
-// PROJECT:  LaTeX resume for Nabheet Singh Sandhu
-// SOURCE:   nabheet_sandhu_resume.tex
-// OUTPUT:   .temp/ (all generated files)
+// PROJECT:  LaTeX resume — one source, one built PDF
 // TARGET:   AI Engineer roles at tech companies
 //
-// BUILD:
-//   pdflatex -output-directory=.temp nabheet_sandhu_resume.tex
+// AGENTS.md is the canonical instruction set, including the exact build
+// command and file names. This block only summarizes it.
+//
+// OUTPUT:   the built PDF sits beside its source and is committed; the
+//           release download link serves that file
 //
 // CONSTRAINTS:
-//   - Keep resume to 1-2 pages
+//   - Two pages, always. A new bullet means shortening or removing another.
 //   - Age-neutral positioning: no graduation year, no "X+ years", no
 //     "seasoned"/"veteran"/"extensive", summarize pre-2015 career compactly
 //   - Lead with AI/agent work, infra/ops is supporting context
 //   - Side projects section showcases active building
-//   - Email uses the masked __VG_EMAIL handle from the original file
-//   - Course certificate URLs use the existing __VG_UUID handles
-//
-// FILES:
-//   nabheet_sandhu_resume.tex  — source document
-//   .temp/nabheet_sandhu_resume.pdf  — generated PDF (gitignored)
-//   .gitignore  — already ignores .temp/ and all LaTeX aux files
 //
 // TONE: professional, achievement-oriented, quantified impact

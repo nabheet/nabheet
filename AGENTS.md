@@ -24,8 +24,13 @@ is involved.
 - Two pages, always. A new bullet means shortening or removing another.
 - Fix length in the wording first, then list or section spacing, then page
   margins. Do not shrink the font.
-- Commit the rebuilt PDF with the source. The release download link resolves to
-  the committed file, so a stale PDF ships a stale resume.
+- Commit the rebuilt PDF with the source, in the same commit.
+- The release download link serves an asset uploaded to the release, not the
+  file in git. After the PDF changes, upload it as the release asset too, or
+  the published link keeps serving the old one.
+- The pre-commit identifier gate scans staged lines. Lines that carry the
+  owner's published contact details end in `pii-allow` for that reason; keep
+  the marker when editing them, and do not add personal data anywhere else.
 - Dates are month precision, `Mar 2026`, and the current role ends in `Present`.
 - The file is public. Nothing goes in it that the owner has not chosen to
   publish; client work is described in general terms.
